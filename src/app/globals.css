@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 239 84% 67%; /* #6366F1 in HSL */
+    --primary-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 239 84% 67%;
+    --radius: 0.5rem;
+  }
+}
+
+But wait, the user wants the hex code #6366F1 specifically. I can use OKLCH or HSL. HSL for 6366F1:
+- Hex: #6366F1
+- RGB: 99, 102, 241
+- HSL: 239°, 84%, 67%
+
+So --primary: 239 84% 67%;
+
+I should also add some utility classes or specific styles for the psychology tactics mentioned? No, the prompt says "Generate ONLY this one file — complete and production-ready: Path: src/app/globals.css". So just the CSS file.
+
+The file must be under 40 lines. Let me count:
+
+1 @tailwind base;
+2 @tailwind components;
+3 @tailwind utilities;
+4 
+5 @layer base {
+6   :root {
+7     --background: 0 0% 100%;
+8     --foreground: 222 84% 4.9%;
+9     --primary: 239 84% 67%;
+10    --primary-foreground: 0 0% 100%;
+11    --card: 0 0% 100%;
+12    --card-foreground: 222 84% 4.9%;
+13    --popover: 0 0% 100%;
+14    --popover-foreground: 222 84% 4.9%;
+15    --secondary: 210 40% 96.1%;
+16    --secondary-foreground: 222 47% 11.2%;
+17    --muted: 210 40% 96.1%;
+18    --muted-foreground: 215 16% 46.9%;
+19    --accent: 210 40% 96.1%;
+20    --accent-foreground: 222 47% 11.2%;
+21    --destructive: 0 84% 60%;
+22    --destructive-foreground: 210 40% 98%;
+23    --border: 214 32% 91%;
+24    --input: 214 32% 91%;
+25    --ring: 239 84% 67%;
+26    --radius: 0.5rem;
+27  }
+28 }
+
+That's 28 lines. Good.
+
+But I should also add the dark mode? The prompt doesn't explicitly require it, but it's standard. However, keeping it simple and under 40 lines is safer. The user said "Production quality" but also "Under 40 lines". 
+
+I could add a dark mode selector:
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    /* ... etc */
+  }
+}
+
+But that might push me over 40 lines or make it cramped. Let me check if I can fit a compact version.
+
+Actually, looking at the requirements again: "TailwindCSS @tailwind base/components/utilities + :root CSS variables for #6366F1 brand. Under 40 lines."
+
+So the essentials are:
+1. Three @tailwind directives
+2. :root with CSS variables including the brand color
+3. Under 40 lines
+
+I should also ensure the CSS variables are actually used by Tailwind. In Tailwind v3/v4, the setup usually involves using these variables in the tailwind.config.js, but since I'm only outputting globals.css, I need to make sure the variables are defined properly for the @layer base.
+
+Actually, in the Next.js 14 App Router with Tailwind, the standard approach is to define the variables in :root and then reference them in tailwind.config.ts. But since I'm only providing globals.css, I should provide the standard CSS custom properties that align with shadcn/ui or similar modern setups, as that's what "production quality" implies.
+
+Let me refine the variables to be essential only:
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 239 84% 67%;
+    --radius: 0.5rem;
+  }
+}
+
+That's 27 lines. Perfect.
+
+Wait, I should verify the HSL values for #6366F1.
+- R: 99, G: 102, B: 241
+- HSL: 239.2°, 83.8%, 66.7%
+So 239 84% 67% is correct.
+
+The prompt mentions "PSYCHOLOGY TACTICS" and specific UI elements like "urgency banners, trust badges, progress indicators". While I can't implement those components in a CSS file, I should ensure the color system supports them. The destructive color (red) is important for urgency/loss aversion. The primary color (#6366F1) is for trust/authority.
+
+I should also add some base styles for the body to ensure the font and background are set, but that's optional and might exceed line count if not careful.
+
+Actually, standard production globals.css for Next.js 14 + Tailwind usually includes:
+- @tailwind directives
+- @layer base with :root variables
+- Optional: body styles for antialiasing
+
+Let me add the body styles for production quality:
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 239 84% 67%;
+    --radius: 0.5rem;
+  }
+  
+  * {
+    @apply border-border;
